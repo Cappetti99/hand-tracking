@@ -1,0 +1,8 @@
+/datasets/
+/runs/
+/webcam-photos/
+/image.png
+*.pt
+__pycache__/
+.venv/
+.env
