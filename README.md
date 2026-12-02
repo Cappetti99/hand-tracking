@@ -16,7 +16,20 @@ nvidia-smi
 
 Il progetto usa la variante Qt di OpenCV per mostrare il video in una finestra.
 
-## Addestramento del checkpoint
+## Usa il modello già addestrato
+
+Clona il repository, installa le dipendenze e scarica [best.pt dalla release v0.1.0](https://github.com/Cappetti99/hand-tracking/releases/download/v0.1.0/best.pt). Posizionalo in `runs/pose/hand-pose-pilot/weights/best.pt`. Con GitHub CLI, dalla radice del progetto:
+
+```bash
+mkdir -p runs/pose/hand-pose-pilot/weights
+gh release download v0.1.0 --repo Cappetti99/hand-tracking \
+  --pattern best.pt --dir runs/pose/hand-pose-pilot/weights
+python cam.py
+```
+
+Il checkpoint basta per l'inferenza. Se il PC non dispone di CUDA, puoi installare le dipendenze in un ambiente Python 3.11 separato con `python -m pip install -r requirements.txt`. Lo script userà la CPU automaticamente, con prestazioni dipendenti dall'hardware.
+
+## Addestramento facoltativo del checkpoint
 
 Dalla radice del progetto, esegui il fine-tuning di YOLO26n Pose. Ultralytics scarica i pesi iniziali e il dataset Hand Keypoints al primo utilizzo.
 

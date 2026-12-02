@@ -1,5 +1,6 @@
 # Per un ambiente pip separato. Per la configurazione Conda/CUDA, vedi README.md.
 numpy
 opencv-python
+torch
 ultralytics==8.4.224
 lap>=0.5.12

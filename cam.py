@@ -5,6 +5,7 @@ from time import monotonic
 
 import cv2
 import numpy as np
+import torch
 from ultralytics import YOLO
 
 
@@ -74,6 +75,7 @@ project = Path(__file__).resolve().parent
 checkpoint = project / "runs/pose/hand-pose-pilot/weights/best.pt"
 tracker_config = project / "bytetrack-hands.yaml"
 model = YOLO(checkpoint)
+device = 0 if torch.cuda.is_available() else "cpu"
 
 camera = cv2.VideoCapture(0)
 gestures = {}
@@ -94,7 +96,7 @@ try:
             frame,
             persist=True,
             tracker=str(tracker_config),
-            device=0,
+            device=device,
             imgsz=320,
             conf=0.1,
             verbose=False,
